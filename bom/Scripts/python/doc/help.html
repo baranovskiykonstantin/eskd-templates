@@ -651,7 +651,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </div>
 <div class="literalblock">
 <div class="content">
-<pre>${поле}</pre>
+<pre>?[поле]</pre>
 </div>
 </div>
 <div class="paragraph">
@@ -659,33 +659,33 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </div>
 <div class="literalblock">
 <div class="content">
-<pre>${префикс|поле|суффикс}</pre>
+<pre>?[префикс|поле|суффикс]</pre>
 </div>
 </div>
 <div class="dlist">
 <dl>
 <dt class="hdlist1">префикс </dt>
 <dd>
-<p>символы между <code>{</code> и <code>|</code> будут добавлены к значению поля в виде префикса</p>
+<p>символы между <code>[</code> и <code>|</code> будут добавлены к значению поля в виде префикса</p>
 </dd>
 <dt class="hdlist1">поле </dt>
 <dd>
 <p>наименование поля, значение которого должно быть подставлено вместо конструкции
-<code>${}</code></p>
+<code>?[]</code></p>
 </dd>
 <dt class="hdlist1">суффикс </dt>
 <dd>
-<p>символы между <code>|</code> и <code>}</code> будут добавлены к значению поля в виде суффикса</p>
+<p>символы между <code>|</code> и <code>]</code> будут добавлены к значению поля в виде суффикса</p>
 </dd>
 </dl>
 </div>
 <div class="paragraph">
-<p>Внутри конструкции <code>${}</code> символы <code>{</code>, <code>|</code> и <code>}</code> нужно экранировать с помощью
-обратной косой черты: <code>\{</code>, <code>\|</code> или <code>\}</code>. За пределами конструкции <code>${}</code>
+<p>Внутри конструкции <code>?[]</code> символы <code>[</code>, <code>|</code> и <code>]</code> нужно экранировать с помощью
+обратной косой черты: <code>\[</code>, <code>\|</code> или <code>\]</code>. За пределами конструкции <code>?[]</code>
 экранирование не требуется. Например, в шаблоне<br>
-<code>| ${\{|Посад.место|\}} |</code><br>
+<code>| ?[\[|Посад.место|\]] |</code><br>
 вертикальная черта в начале и конце строки экранирования не требует, так как
-находится за пределами конструкции <code>${}</code>, а вот фигурные скобки в качестве
+находится за пределами конструкции <code>?[]</code>, а вот квадратные скобки в качестве
 префикса и суффикса нужно экранировать.</p>
 </div>
 <div class="admonitionblock note">
@@ -700,7 +700,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 косой черты её тоже нужно экранировать <code>\\</code>. Например, чтобы установить перевод
 строки в качестве суффикса нужно указать две обратных косых черты перед
 символом <code>n</code>:<br>
-<code>${|Посад.место|\\n}</code><br>
+<code>?[|Посад.место|\\n]</code><br>
 За пределами шаблона обратная косая черта обрабатывается как обычный символ.</p>
 </div>
 </td>
@@ -708,14 +708,14 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </table>
 </div>
 <div class="paragraph">
-<p>Шаблон может содержать несколько конструкций вида <code>${}</code>.</p>
+<p>Шаблон может содержать несколько конструкций вида <code>?[]</code>.</p>
 </div>
 <div class="paragraph">
-<p>Если указанное поле пусто или отсутствует, то конструкция <code>${}</code> просто
+<p>Если указанное поле пусто или отсутствует, то конструкция <code>?[]</code> просто
 удаляется из текста.</p>
 </div>
 <div class="paragraph">
-<p>Поле, указанное в конструкции <code>${}</code>, тоже может содержать шаблон. Но эти
+<p>Поле, указанное в конструкции <code>?[]</code>, тоже может содержать шаблон. Но эти
 шаблоны не должны ссылаться друг на друга, иначе возникнет рекурсивное
 зацикливание.</p>
 </div>
@@ -814,11 +814,11 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </div>
 <div class="literalblock">
 <div class="content">
-<pre>МЛТ-0,5-${Значение}${-|Класс точности|}-В</pre>
+<pre>МЛТ-0,5-?[Значение]?[-|Класс точности|]-В</pre>
 </div>
 </div>
 <div class="paragraph">
-<p>Здесь имеются две конструкции <code>${}</code>, т.е. будут подставлены значения двух
+<p>Здесь имеются две конструкции <code>?[]</code>, т.е. будут подставлены значения двух
 полей <em>Значение</em> и <em>Класс точности</em>. Значение не имеет ни префикса, ни
 суффикса, а к классу точности будет добавлен префикс <code>-</code>.<br>
 Предположим, сопротивление резистора равно <code>4,7кОм</code>, а класс точности <code>±5%</code>,
@@ -1150,12 +1150,12 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 можно комбинировать значения нескольких полей.</p>
 </div>
 <div class="paragraph">
-<p>Если значение, указанное в поле параметра, не содержит конструкций <code>${}</code>, то
+<p>Если значение, указанное в поле параметра, не содержит конструкций <code>?[]</code>, то
 оно воспринимается как наименование поля и в ведомости будет использовано
 значение данного поля.</p>
 </div>
 <div class="paragraph">
-<p>Если же в значении параметра имеется хотя бы одна конструкция <code>${}</code>, то такое
+<p>Если же в значении параметра имеется хотя бы одна конструкция <code>?[]</code>, то такое
 значение будет обработано как <em>шаблон</em> и в ведомость попадёт преобразованный
 текст с подставленными значениями указанных полей.</p>
 </div>
@@ -1171,7 +1171,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </div>
 <div class="literalblock">
 <div class="content">
-<pre>${|Марка|-}${Значение}${-|Класс точности|}${-|Тип|}</pre>
+<pre>?[|Марка|-]?[Значение]?[-|Класс точности|]?[-|Тип|]</pre>
 </div>
 </div>
 <div class="paragraph">
@@ -1191,7 +1191,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </div>
 <div class="literalblock">
 <div class="content">
-<pre>${Наименование}</pre>
+<pre>?[Наименование]</pre>
 </div>
 </div>
 <div class="paragraph">
@@ -1619,7 +1619,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <div id="footer">
 <div id="footer-text">
 Версия : 2.1<br>
-Редакция от 2026-12-25 20:55:29 +0200
+Редакция от 2026-12-25 21:45:17 +0200
 </div>
 </div>
 </body>
