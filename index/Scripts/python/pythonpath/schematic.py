@@ -699,26 +699,39 @@ class Schematic():
                             self.typeNamesDict[singular] = plural
 
         netlist = kicadnet.Netlist(netlistName)
-        sheets = list(netlist.items("sheet"))
-        if sheets:
-            sheet = sheets[0]
+        for sheet in netlist.items("sheet"):
             title_block = netlist.find("title_block", sheet)
+            title_fields = {
+                "title": "",
+                "company": "",
+                "number": "",
+                "developer": "",
+                "verifier": "",
+                "approver": "",
+                "inspector": ""
+            }
             for item in title_block.items:
                 if item.name == "title":
-                    self.title = item.text if item.text is not None else ""
+                    title_fields["title"] = item.text if item.text is not None else ""
                 elif item.name == "company":
-                    self.company = item.text if item.text is not None else ""
+                    title_fields["company"] = item.text if item.text is not None else ""
                 elif item.name == "comment":
                     if item.getText("number") == "1":
-                        self.number = item.getText("value")
+                        title_fields["number"] = item.getText("value")
                     elif item.getText("number") == "2":
-                        self.developer = item.getText("value")
+                        title_fields["developer"] = item.getText("value")
                     elif item.getText("number") == "3":
-                        self.verifier = item.getText("value")
+                        title_fields["verifier"] = item.getText("value")
                     elif item.getText("number") == "4":
-                        self.approver = item.getText("value")
+                        title_fields["approver"] = item.getText("value")
                     elif item.getText("number") == "6":
-                        self.inspector = item.getText("value")
+                        title_fields["inspector"] = item.getText("value")
+            # Используются значения первого найденного листа с заполненной
+            # основной надписью. Как правило, это первый (корневой) лист.
+            if any(title_fields.values()):
+                for field in title_fields.keys():
+                    setattr(self, field, title_fields[field])
+                break;
         for comp in netlist.items("comp"):
             component = Component(self)
             component.reference = comp.getText("ref")
