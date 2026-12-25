@@ -111,7 +111,7 @@ class Component():
         Если параметр singular==True, то значение поля будет указано в
         единственном числе.
         Если значение поля имеет формат:
-        значение 1 {значение 2}
+        значение 1 [значение 2]
         то "значение 1" воспринимается как значение поля в единственном числе,
         а "значение 2" - как значение в множественном числе.
         Если значение поля не соответствует указанному формату, то это значение
@@ -128,7 +128,7 @@ class Component():
         """
 
         if value and (singular or plural):
-            valueSingularAndPlural = re.match(r"^(.+)\s\{(.+)\}$", value)
+            valueSingularAndPlural = re.match(r"^(.+)\s\[(.+)\]$", value)
             if valueSingularAndPlural:
                 if singular:
                     value = valueSingularAndPlural.group(1)
