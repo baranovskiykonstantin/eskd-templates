@@ -42,6 +42,3 @@ class Schematic():
                         elif item.getText("number") == "6":
                             self.inspector = item.getText("value")
                 break
-                if self.getRefNumber() > comp.getRefNumber():
-                    # Указывать на обозначение с наименьшим номером
-                    self.reference = comp.reference
