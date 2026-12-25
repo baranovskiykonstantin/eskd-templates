@@ -99,7 +99,6 @@ def load():
                 "pos x": "100",
                 "pos y": "100",
                 "set view options": "yes",
-                "compatibility mode": "no",
             }
         }
     )
@@ -167,36 +166,6 @@ def setboolean(section, option, value):
     """Установить булево значение "value" параметру "option" из раздела "section"."""
     yesno = "yes" if bool(value) else "no"
     return SETTINGS.set(section, option, yesno)
-
-def loadFromKicadbom2spec():
-    """Загрузить настройки kicadbom2spec.
-
-    Считать параметры приложения kicadbom2spec.
-
-    Возвращаемое значение -- ConfigParser или None в случае ошибки.
-
-    """
-    settings = None
-    configPath = ""
-    if sys.platform == "win32":
-        configPath = os.path.join(
-            os.environ["APPDATA"],
-            "kicadbom2spec",
-            "settings.ini"
-        )
-    else:
-        configPath = os.path.join(
-            os.path.expanduser("~/.config"),
-            "kicadbom2spec",
-            "settings.ini"
-        )
-    if os.path.isfile(configPath):
-        settings = ConfigParser()
-        try:
-            settings.read(configPath)
-        except:
-            settings = None
-    return settings
 
 
 class ImportIniNotExists(Exception):

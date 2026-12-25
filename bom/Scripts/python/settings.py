@@ -797,35 +797,6 @@ def setup(*args):
     buttonModel10.Label = "Установить значения по умолчанию"
     pageModel1.insertByName("Button10", buttonModel10)
 
-    buttonModel11 = pageModel1.createInstance(
-        "com.sun.star.awt.UnoControlButtonModel"
-    )
-    buttonModel11.Width = tabsModel.Width - 7
-    buttonModel11.Height = 16
-    buttonModel11.PositionX = 2
-    buttonModel11.PositionY = buttonModel10.PositionY + buttonModel10.Height + 2
-    buttonModel11.Name = "Button11"
-    buttonModel11.Label = "Установить значения, совместимые с kicadbom2spec"
-    pageModel1.insertByName("Button11", buttonModel11)
-
-    checkModel10 = pageModel1.createInstance(
-        "com.sun.star.awt.UnoControlCheckBoxModel"
-    )
-    checkModel10.Width = tabsModel.Width - 7
-    checkModel10.Height = 15
-    checkModel10.PositionX = 2
-    checkModel10.PositionY = buttonModel11.PositionY + buttonModel11.Height + 2
-    checkModel10.Name = "CheckBox10"
-    checkModel10.State = int(config.getboolean("settings", "compatibility mode"))
-    checkModel10.Label = "Режим совместимости с kicadbom2spec"
-    checkModel10.HelpText = """\
-Если отмечено, то при формировании
-ведомости из файла настроек
-приложения kicadbom2spec будут
-использованы данные о разделителях
-и словарь наименований групп."""
-    pageModel1.insertByName("CheckBox10", checkModel10)
-
     # ------------------------------------------------------------------------
     # Sorting Tab Model
     # ------------------------------------------------------------------------
@@ -1397,9 +1368,7 @@ def setup(*args):
     Button00.addActionListener(Button00ActionListener(dialog))
 
     Button10 = dialog.getControl("Tabs").getControl("Page1").getControl("Button10")
-    Button11 = dialog.getControl("Tabs").getControl("Page1").getControl("Button11")
     Button10.addActionListener(Button10ActionListener(dialog))
-    Button11.addActionListener(Button10ActionListener(dialog))
     Button400 = dialog.getControl("Tabs").getControl("Page4").getControl("Button400")
     Button400.addActionListener(Button400ActionListener(dialog))
 
@@ -1614,9 +1583,6 @@ class ButtonOKActionListener(unohelper.Base, XActionListener):
         config.set("fields", "excluded regex",
             page1.getControl("EditControl15_1").Text
         )
-        config.setboolean("settings", "compatibility mode",
-            page1.getControl("CheckBox10").State
-        )
 
         # --------------------------------------------------------------------
         # Сортировка
@@ -1703,51 +1669,6 @@ class Button10ActionListener(unohelper.Base, XActionListener):
             ("EditControl17", ""),
             ("EditControl18", ""),
         )
-        if event.Source.Model.Name == "Button11":
-            separators = {
-                "Марка":["", "-"],
-                "Значение":["", ""],
-                "Класс точности":["", ""],
-                "Тип":["-", ""],
-            }
-            # KB2S - kicadbom2spec
-            settingsKB2S = config.loadFromKicadbom2spec()
-            if settingsKB2S is None:
-                common.showMessage(
-                    "Не удалось найти или загрузить файл настроек kicadbom2spec.\n" \
-                    "Будут использованы значения по умолчанию.",
-                    "Режим совместимости"
-                )
-            else:
-                for item in separators:
-                    if settingsKB2S.has_option("prefixes", item.lower()):
-                        separators[item][0] = settingsKB2S.get("prefixes", item.lower())[1:-1]
-                    if settingsKB2S.has_option("suffixes", item.lower()):
-                        separators[item][1] = settingsKB2S.get("suffixes", item.lower())[1:-1]
-            name = ""
-            for item in separators:
-                if any(separators[item]):
-                    name += "${{{}|{}|{}}}".format(
-                        separators[item][0],
-                        item,
-                        separators[item][1]
-                    )
-                else:
-                    name += "${{{}}}".format(item)
-            defaultValues = (
-                ("EditControl10", "Группа"),
-                ("EditControl11", name),
-                ("EditControl12", "Стандарт"),
-                ("EditControl13", "Примечание"),
-                ("EditControl15", "Исключён из ПЭ"),
-                ("EditControl15_1", ".*"),
-                ("EditControl16", ""),
-                ("EditControl17", ""),
-                ("EditControl18", ""),
-            )
-            page1.getControl("CheckBox10").State = 1
-        else:
-            page1.getControl("CheckBox10").State = 0
         for control, value in defaultValues:
             page1.getControl(control).Text = value
 
